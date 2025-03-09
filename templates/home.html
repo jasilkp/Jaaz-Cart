@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JaazCart- Home</title>
+    <link rel="stylesheet" href="{% static 'hm/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+         .category-section {
+        background-color: #333;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    .category-section h2 {
+        color: white;
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+    .category-dropdown {
+        width: 200px;
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+        background-color: #444;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .category-dropdown:hover {
+        background-color: #555;
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+<!--    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">-->
+<!--        <div class="container">-->
+<!--            <a class="navbar-brand" href="#">JaazCart</a>-->
+<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
+<!--                <span class="navbar-toggler-icon"></span>-->
+<!--            </button>-->
+<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
+<!--                <ul class="navbar-nav me-auto">-->
+<!--                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>-->
+<!--                    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>-->
+<!--                </ul>-->
+<!--                <ul class="navbar-nav">-->
+<!--                    <li class="nav-item"><button class="btn btn-primary mx-1">Login</button></li>-->
+<!--                    <li class="nav-item"><button class="btn btn-warning mx-1">Register</button></li>-->
+<!--                    <li class="nav-item"><button class="btn btn-light mx-1">🛒 Cart</button></li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </nav>-->
+
+    <!-- Hero Section -->
+    <header class="hero text-center">
+        <img src="{% static 'hm/images/banner.jpg' %}" alt="Shop Banner" class="img-fluid">
+        <div class="hero-text">
+            <h1>Welcome to JaazCart</h1>
+            <p>Your one-stop destination for online shopping</p>
+            <a href="#products" class="btn btn-primary">Shop Now</a>
+        </div>
+    </header>
+
+    <!-- Featured Products -->
+    <!-- For category selection-->
+     <section class="category-section">
+    <h2>Select a Category</h2>
+    <select class="category-dropdown" onchange="location = this.value;">
+        <option value="" selected disabled>Choose a category</option>
+        <option value="/"> All Items</option>
+        {% for i in ct %}
+        <option value="{{ i.get_url }}">{{ i.name }}</option>
+        {% endfor %}
+    </select>
+</section>
+
+    <section id="products" class="container my-5">
+        <h2 class="text-center mb-4">Featured Products</h2>
+
+        <div class="row">
+
+            {% for i in pg.object_list %}
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+           <div class="card shadow-sm" style="border: 1px solid #ddd; border-radius: 10px; overflow: hidden;">
+            <a href="{{ i.get_url }}">
+                  <div style="width: 100%; height: 250px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+                    <img src="{{ i.image.url }}" class="card-img-top"
+                     style="width: 100%; height: auto; max-height: 250px; object-fit: contain;">
+                  </div>
+            </a>
+        <div class="card-body text-center p-3">
+            <h5 class="card-title" style="font-size: 16px; font-weight: 600;">{{ i.name }}</h5>
+            <p class="card-text text-muted" style="font-size: 14px;">Price: <strong>Rs {{ i.price }}</strong></p>
+            <a href="{{ i.get_url }}" class="btn btn-primary btn-sm w-100">View Product</a>
+        </div>
+    </div>
+</div>
+
+            {% endfor %}
+<!--            <div class="col-md-4">-->
+<!--                <div class="card">-->
+<!--                    <img src="{% static 'hm/images/product2.jpg' %}" class="card-img-top" alt="Product 2">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title">Product 2</h5>-->
+<!--                        <p class="card-text">$39.99</p>-->
+<!--                        <a href="#" class="btn btn-success">Add to Cart</a>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+        </div>
+    </section>
+
+    <center>
+    {% for p in pg.paginator.page_range %}
+        <a href="?page={{ p }}" class="btn btn-light btn-sm {% if pg.number == p %} active {% endif %}">
+            {{ p }}
+        </a>
+    {% endfor %}
+   </center>
+
+
+    <!-- Footer -->
+    <footer class="text-center py-3 bg-dark text-light">
+        <p>&copy; 2025 JaazCart. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}

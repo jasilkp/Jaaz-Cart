@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* General Styling */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #2B2D42; /* Deep Charcoal */
+            font-family: 'Poppins', sans-serif;
+            color: #F8F9FA; /* Soft White */
+            margin: 0;
+        }
+
+        /* Form Container */
+        .register-container {
+            background: #3D405B; /* Slate Gray */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        .register-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Input Fields */
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            background-color: #44475A;
+            color: #F8F9FA;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            background-color: #555A6E;
+            border: 1px solid #6D8B74;
+            outline: none;
+        }
+
+        /* Submit Button */
+        .btn-custom {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            background-color: #6D8B74; /* Muted Olive */
+            color: #F8F9FA;
+        }
+
+        .btn-custom:hover {
+            background-color: #5E7A67;
+            transform: scale(1.05);
+        }
+
+        /* Messages */
+        .message-box {
+            margin-top: 10px;
+            color: #FFD700; /* Gold */
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>📝 Register</h2>
+    <form action="register" method="post">
+        {% csrf_token %}
+        <input type="text" name="username" class="form-control" placeholder="Username" required>
+        <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
+        <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
+        <input type="email" name="email" class="form-control" placeholder="Email" required>
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+        <input type="password" name="password2" class="form-control" placeholder="Confirm Password" required>
+        <input type="submit" class="btn-custom" value="Register">
+    </form>
+    <div class="message-box">
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
