@@ -15,7 +15,7 @@ def home(request,c_slug=None):
     else:
        pdts=product.objects.all().filter(available=True)
     cat=category.objects.all()
-    paginator=Paginator(pdts,6)
+    paginator=Paginator(pdts,8)
     try:
         page=int(request.GET.get('page','1'))
     except:
@@ -24,7 +24,7 @@ def home(request,c_slug=None):
         pro=paginator.page(page)
     except(EmptyPage,InvalidPage):
         pro=paginator.page(paginator.num_pages)
-    return render(request,'home.html',{'item':pdts,'ct':cat,'pg':pro})
+    return render(request,'home.html',{'item':pdts,'ct':cat,'pg':pro,'c_page':c_page})
 
 
 # def home(requist):

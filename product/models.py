@@ -28,6 +28,10 @@ class product(models.Model):
     available=models.BooleanField()
     price=models.IntegerField()
     category=models.ForeignKey(category,on_delete=models.CASCADE)
+    brand=models.CharField(max_length=100, blank=True, help_text="Watch brand, e.g., Titan, Rolex")
+    movement=models.CharField(max_length=50, choices=[('quartz', 'Quartz'), ('automatic', 'Automatic'), ('manual', 'Manual'), ('smart', 'Smart')], blank=True, help_text="Movement type")
+    strap=models.CharField(max_length=50, blank=True, help_text="Strap material, e.g., Leather, Metal")
+    case_size=models.CharField(max_length=20, blank=True, help_text="Case size, e.g., 40mm")
 
     def get_url(self):
      return reverse('details',args=[self.category.slug,self.slug])

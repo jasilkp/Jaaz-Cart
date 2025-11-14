@@ -18,5 +18,10 @@ class cartdetails(models.Model):
     active=models.BooleanField(default=True)
 
     def __str__(self):
-        return self.prodt
+        # Return a readable string for the cart item (product name)
+        try:
+            return str(self.prodt)
+        except Exception:
+            # Fallback to id if product is missing
+            return f"CartItem-{self.id}"
 

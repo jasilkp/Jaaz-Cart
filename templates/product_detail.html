@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product details</title>
+    <title>{{ pr.name }} — Jaaz Watches</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -63,7 +63,11 @@
     <div class="product-container">
         <img src="{{pr.image.url}}" style="width:177px;height:187px;" >
         <h2 class="product-name">{{ pr.name }}</h2>
-        <p class="product-price">Price: Rs{{ pr.price }}</p>
+        <p class="product-price">Price: Rs {{ pr.price }}</p>
+        {% if pr.brand %}<p><strong>Brand:</strong> {{ pr.brand }}</p>{% endif %}
+        {% if pr.movement %}<p><strong>Movement:</strong> {{ pr.movement|title }}</p>{% endif %}
+        {% if pr.strap %}<p><strong>Strap:</strong> {{ pr.strap|title }}</p>{% endif %}
+        {% if pr.case_size %}<p><strong>Case Size:</strong> {{ pr.case_size }}</p>{% endif %}
         <p class="product-description">{{ pr.desc}}</p>
          <p class="card-text">Available Stock: {{pr.stock}}</p>
         {% if pr.stock <= 0 %}

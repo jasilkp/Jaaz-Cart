@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JaazCart- Home</title>
+    <title>Jaaz Watches — Home</title>
     <link rel="stylesheet" href="{% static 'hm/css/style.css' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <style>
@@ -34,38 +34,37 @@
     .category-dropdown:hover {
         background-color: #555;
     }
+    .breadcrumb {
+        background-color: transparent;
+        margin-bottom: 0;
+    }
+    .breadcrumb-item a {
+        color: #007bff;
+        text-decoration: none;
+    }
+    .breadcrumb-item.active {
+        color: #6c757d;
+    }
+    /* remove gap/line under navbar and ensure hero image spans full width */
+    body { margin: 0; }
+    .navbar { border-bottom: 0; }
+    header.hero img { display: block; width: 100%; height: auto; }
+    header.hero { padding: 0; }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-<!--    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">-->
-<!--        <div class="container">-->
-<!--            <a class="navbar-brand" href="#">JaazCart</a>-->
-<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
-<!--                <span class="navbar-toggler-icon"></span>-->
-<!--            </button>-->
-<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
-<!--                <ul class="navbar-nav me-auto">-->
-<!--                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>-->
-<!--                    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>-->
-<!--                </ul>-->
-<!--                <ul class="navbar-nav">-->
-<!--                    <li class="nav-item"><button class="btn btn-primary mx-1">Login</button></li>-->
-<!--                    <li class="nav-item"><button class="btn btn-warning mx-1">Register</button></li>-->
-<!--                    <li class="nav-item"><button class="btn btn-light mx-1">🛒 Cart</button></li>-->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </nav>-->
-
     <!-- Hero Section -->
     <header class="hero text-center">
-        <img src="{% static 'hm/images/banner.jpg' %}" alt="Shop Banner" class="img-fluid">
+        <img src="/media/product/bg image.jpg" alt="Watch Banner" class="img-fluid">
         <div class="hero-text">
-            <h1>Welcome to JaazCart</h1>
-            <p>Your one-stop destination for online shopping</p>
-            <a href="#products" class="btn btn-primary">Shop Now</a>
+            <h1>Jaaz Watches</h1>
+            {% if c_page %}
+            <p class="lead">Showing {{ c_page.name }} — Premium timepieces for every style.</p>
+            {% else %}
+            <p class="lead">Curated premium watches — classic, modern and smart. Find your next timepiece.</p>
+            {% endif %}
+            <a href="#products" class="btn btn-primary">Shop Watches</a>
         </div>
     </header>
 
@@ -74,63 +73,71 @@
      <section class="category-section">
     <h2>Select a Category</h2>
     <select class="category-dropdown" onchange="location = this.value;">
-        <option value="" selected disabled>Choose a category</option>
-        <option value="/"> All Items</option>
+        <option value="/" {% if not c_page %}selected{% endif %}>All Items</option>
         {% for i in ct %}
-        <option value="{{ i.get_url }}">{{ i.name }}</option>
+        <option value="{{ i.get_url }}" {% if c_page and c_page.slug == i.slug %}selected{% endif %}>{{ i.name }}</option>
         {% endfor %}
     </select>
+    {% if c_page %}
+    <div class="mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ c_page.name }}</li>
+            </ol>
+        </nav>
+    </div>
+    {% endif %}
 </section>
 
     <section id="products" class="container my-5">
-        <h2 class="text-center mb-4">Featured Products</h2>
+        {% if c_page %}
+        <h2 class="text-center mb-4">{{ c_page.name }}</h2>
+        {% else %}
+        <h2 class="text-center mb-4">Featured Watches</h2>
+        {% endif %}
 
         <div class="row">
-
-            {% for i in pg.object_list %}
-            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-           <div class="card shadow-sm" style="border: 1px solid #ddd; border-radius: 10px; overflow: hidden;">
-            <a href="{{ i.get_url }}">
-                  <div style="width: 100%; height: 250px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
-                    <img src="{{ i.image.url }}" class="card-img-top"
-                     style="width: 100%; height: auto; max-height: 250px; object-fit: contain;">
-                  </div>
-            </a>
-        <div class="card-body text-center p-3">
-            <h5 class="card-title" style="font-size: 16px; font-weight: 600;">{{ i.name }}</h5>
-            <p class="card-text text-muted" style="font-size: 14px;">Price: <strong>Rs {{ i.price }}</strong></p>
-            <a href="{{ i.get_url }}" class="btn btn-primary btn-sm w-100">View Product</a>
+            {% if pg.object_list|length == 0 %}
+                <div class="col-12 text-center my-5">
+                    <div class="alert alert-warning">No watches found in this category.</div>
+                </div>
+            {% else %}
+                {% for i in pg.object_list %}
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                   <div class="card shadow-sm" style="border: 1px solid #ddd; border-radius: 10px; overflow: hidden;">
+                    <a href="{{ i.get_url }}">
+                          <div style="width: 100%; height: 250px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+                            <img src="{{ i.image.url }}" class="card-img-top"
+                             style="width: 100%; height: auto; max-height: 250px; object-fit: contain;">
+                          </div>
+                    </a>
+                <div class="card-body text-center p-3">
+                    <h5 class="card-title" style="font-size: 16px; font-weight: 600;">{{ i.name }}</h5>
+                    <p class="card-text text-muted" style="font-size: 14px;">Price: <strong>Rs {{ i.price }}</strong></p>
+                    <a href="{{ i.get_url }}" class="btn btn-primary btn-sm w-100">View Watch</a>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-
-            {% endfor %}
-<!--            <div class="col-md-4">-->
-<!--                <div class="card">-->
-<!--                    <img src="{% static 'hm/images/product2.jpg' %}" class="card-img-top" alt="Product 2">-->
-<!--                    <div class="card-body">-->
-<!--                        <h5 class="card-title">Product 2</h5>-->
-<!--                        <p class="card-text">$39.99</p>-->
-<!--                        <a href="#" class="btn btn-success">Add to Cart</a>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
+                {% endfor %}
+            {% endif %}
         </div>
     </section>
 
     <center>
     {% for p in pg.paginator.page_range %}
+        {% if c_page %}
+        <a href="{{ c_page.get_url }}?page={{ p }}" class="btn btn-light btn-sm {% if pg.number == p %} active {% endif %}">
+            {{ p }}
+        </a>
+        {% else %}
         <a href="?page={{ p }}" class="btn btn-light btn-sm {% if pg.number == p %} active {% endif %}">
             {{ p }}
         </a>
+        {% endif %}
     {% endfor %}
    </center>
 
-
-    <!-- Footer -->
-    <footer class="text-center py-3 bg-dark text-light">
-        <p>&copy; 2025 JaazCart. All Rights Reserved.</p>
-    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

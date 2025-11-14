@@ -1,0 +1,314 @@
+[
+  {
+    "model": "product.category",
+    "pk": 1,
+    "fields": {
+      "name": "Men Watch",
+      "slug": "mens-watches"
+    }
+  },
+  {
+    "model": "product.category",
+    "pk": 2,
+    "fields": {
+      "name": "Women Watch",
+      "slug": "womens-watches"
+    }
+  },
+  {
+    "model": "product.category",
+    "pk": 3,
+    "fields": {
+      "name": "Smart Watch",
+      "slug": "smartwatches"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 101,
+    "fields": {
+      "name": "Rolex Men",
+      "slug": "rolex-men",
+      "image": "product/Rolex Men.jpg",
+      "desc": "Luxury men's watch with classic design.",
+      "stock": 5,
+      "available": true,
+      "price": 250000,
+      "category": 1,
+      "brand": "Rolex",
+      "movement": "automatic",
+      "strap": "metal",
+      "case_size": "41mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 102,
+    "fields": {
+      "name": "Casio Men",
+      "slug": "casio-men",
+      "image": "product/Casio men.jpg",
+      "desc": "Rugged men's watch for everyday use.",
+      "stock": 10,
+      "available": true,
+      "price": 8999,
+      "category": 1,
+      "brand": "Casio",
+      "movement": "quartz",
+      "strap": "rubber",
+      "case_size": "45mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 103,
+    "fields": {
+      "name": "Fossil Men",
+      "slug": "fossil-men",
+      "image": "product/Fossil Men.jpg",
+      "desc": "Stylish men's watch with leather strap.",
+      "stock": 8,
+      "available": true,
+      "price": 15999,
+      "category": 1,
+      "brand": "Fossil",
+      "movement": "automatic",
+      "strap": "leather",
+      "case_size": "42mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 104,
+    "fields": {
+      "name": "Ediface Men",
+      "slug": "ediface-men",
+      "image": "product/Ediface Men.jpg",
+      "desc": "Sporty men's chronograph watch.",
+      "stock": 12,
+      "available": true,
+      "price": 4999,
+      "category": 1,
+      "brand": "Ediface",
+      "movement": "quartz",
+      "strap": "metal",
+      "case_size": "44mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 105,
+    "fields": {
+      "name": "fastrack Men",
+      "slug": "fastrack-men",
+      "image": "product/fastrack Men.webp",
+      "desc": "Trendy men's watch for youth.",
+      "stock": 15,
+      "available": true,
+      "price": 3999,
+      "category": 1,
+      "brand": "Fastrack",
+      "movement": "quartz",
+      "strap": "rubber",
+      "case_size": "40mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 106,
+    "fields": {
+      "name": "casio vintage men",
+      "slug": "casio-vintage-men",
+      "image": "product/casio vintage men.jpg",
+      "desc": "Vintage men's watch with classic appeal.",
+      "stock": 7,
+      "available": true,
+      "price": 3199,
+      "category": 1,
+      "brand": "Casio",
+      "movement": "quartz",
+      "strap": "metal",
+      "case_size": "36mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 107,
+    "fields": {
+      "name": "fastract boys",
+      "slug": "fastract-boys",
+      "image": "product/fastract boys.jpg",
+      "desc": "Boys' watch with fun design.",
+      "stock": 9,
+      "available": true,
+      "price": 1999,
+      "category": 1,
+      "brand": "Fastrack",
+      "movement": "quartz",
+      "strap": "rubber",
+      "case_size": "38mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 108,
+    "fields": {
+      "name": "tissot",
+      "slug": "tissot",
+      "image": "product/tissot.jpg",
+      "desc": "Premium men's watch from Tissot.",
+      "stock": 6,
+      "available": true,
+      "price": 42999,
+      "category": 1,
+      "brand": "Tissot",
+      "movement": "automatic",
+      "strap": "metal",
+      "case_size": "42mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 109,
+    "fields": {
+      "name": "titan_new",
+      "slug": "titan-new",
+      "image": "product/titan_new.jpg",
+      "desc": "Latest men's watch from Titan.",
+      "stock": 10,
+      "available": true,
+      "price": 5499,
+      "category": 1,
+      "brand": "Titan",
+      "movement": "quartz",
+      "strap": "leather",
+      "case_size": "40mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 110,
+    "fields": {
+      "name": "titan_watch",
+      "slug": "titan-watch",
+      "image": "product/titan_watch.jpg",
+      "desc": "Classic men's watch from Titan.",
+      "stock": 8,
+      "available": true,
+      "price": 3899,
+      "category": 1,
+      "brand": "Titan",
+      "movement": "quartz",
+      "strap": "leather",
+      "case_size": "38mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 111,
+    "fields": {
+      "name": "appolo girls",
+      "slug": "appolo-girls",
+      "image": "product/appolo girls.jpg",
+      "desc": "Elegant women's watch for girls.",
+      "stock": 12,
+      "available": true,
+      "price": 2999,
+      "category": 2,
+      "brand": "Appolo",
+      "movement": "quartz",
+      "strap": "leather",
+      "case_size": "36mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 112,
+    "fields": {
+      "name": "cartiar women",
+      "slug": "cartiar-women",
+      "image": "product/cartiar women.jpg",
+      "desc": "Luxury women's watch from Cartier.",
+      "stock": 6,
+      "available": true,
+      "price": 95000,
+      "category": 2,
+      "brand": "Cartier",
+      "movement": "quartz",
+      "strap": "leather",
+      "case_size": "36mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 113,
+    "fields": {
+      "name": "titan women",
+      "slug": "titan-women",
+      "image": "product/titan women.jpg",
+      "desc": "Classic women's watch from Titan.",
+      "stock": 7,
+      "available": true,
+      "price": 3199,
+      "category": 2,
+      "brand": "Titan",
+      "movement": "quartz",
+      "strap": "metal",
+      "case_size": "36mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 114,
+    "fields": {
+      "name": "casio unisex",
+      "slug": "casio-unisex",
+      "image": "product/casio unisex.jpg",
+      "desc": "Unisex watch from Casio.",
+      "stock": 9,
+      "available": true,
+      "price": 3999,
+      "category": 2,
+      "brand": "Casio",
+      "movement": "quartz",
+      "strap": "metal",
+      "case_size": "38mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 115,
+    "fields": {
+      "name": "apple smart watch",
+      "slug": "apple-smart-watch",
+      "image": "product/apple smart watch.jpg",
+      "desc": "Smartwatch from Apple with advanced features.",
+      "stock": 20,
+      "available": true,
+      "price": 41900,
+      "category": 3,
+      "brand": "Apple",
+      "movement": "smart",
+      "strap": "silicone",
+      "case_size": "41mm"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 116,
+    "fields": {
+      "name": "realme smartwatch",
+      "slug": "realme-smartwatch",
+      "image": "product/realme smartwatch.jpg",
+      "desc": "Smartwatch from Realme with fitness tracking.",
+      "stock": 25,
+      "available": true,
+      "price": 7999,
+      "category": 3,
+      "brand": "Realme",
+      "movement": "smart",
+      "strap": "silicone",
+      "case_size": "44mm"
+    }
+  }
+]
