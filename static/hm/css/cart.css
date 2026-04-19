@@ -57,10 +57,13 @@ input[type="number"] {
     border-radius: 5px;
     font-size: 16px;
     cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
 }
 
 .checkout-btn:hover {
     background-color: #218838;
+    text-decoration: none;
 }
 
 footer {
@@ -73,3 +76,4 @@ footer {
     border-radius: 10px; /* Optional for rounded corners */
     border: 1px solid #ddd; /* Optional for border */
     padding: 5px; /* Optional for padding */
+}

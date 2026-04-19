@@ -17,6 +17,13 @@ class cartdetails(models.Model):
     quantity=models.IntegerField()
     active=models.BooleanField(default=True)
 
+    @property
+    def subtotal(self):
+        try:
+            return int(self.prodt.price) * int(self.quantity)
+        except Exception:
+            return 0
+
     def __str__(self):
         # Return a readable string for the cart item (product name)
         try:

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'hm/css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <h2 class="text-center mb-4">Checkout</h2>
+
+    <div class="table-responsive">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in ci %}
+                <tr>
+                    <td>
+                        <a href="{{ i.prodt.get_url }}">
+                            <img src="{{ i.prodt.image.url }}" alt="{{ i.prodt.name }}" class="img-fluid">
+                        </a>
+                    </td>
+                    <td><a href="{{ i.prodt.get_url }}">{{ i.prodt.name }}</a></td>
+                    <td>Rs: {{ i.prodt.price }}</td>
+                    <td>{{ i.quantity }}</td>
+                    <td>Rs: {{ i.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cart-summary">
+        <h3>Total: <span>Rs {{ t }}</span></h3>
+        <p class="mb-3">Items: {{ cn }}</p>
+
+        <form method="post" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="checkout-btn">Place Order</button>
+        </form>
+        <a href="{% url 'cartdetails' %}" class="btn btn-secondary ms-2">Back to Cart</a>
+    </div>
+</div>
+{% endblock %}

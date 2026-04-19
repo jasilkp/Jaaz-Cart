@@ -9,7 +9,7 @@ class catadmin( admin.ModelAdmin ):
 admin.site.register ( category , catadmin )
 
 class productadmin( admin.ModelAdmin ):
-    list_display = ['name' , 'price' , 'stock','image', 'brand', 'movement', 'strap', 'case_size']
-    list_editable = ['price','stock','image', 'brand', 'movement', 'strap', 'case_size']
+    list_display = ['name' , 'price' , 'stock','image', 'seller', 'brand', 'movement', 'strap', 'case_size']
+    list_editable = ['price','stock','image', 'seller', 'brand', 'movement', 'strap', 'case_size']
     prepopulated_fields = {'slug': ('name',)}
 admin.site.register ( product , productadmin )

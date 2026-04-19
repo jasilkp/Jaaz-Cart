@@ -74,14 +74,25 @@
             font-size: 14px;
             font-weight: bold;
         }
+
+        .helper-links {
+            margin-top: 14px;
+            font-size: 14px;
+        }
+
+        .helper-links a {
+            color: #F8F9FA;
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
 
 <div class="login-container">
     <h2>🔐 Login</h2>
-    <form action="login" method="post">
+    <form action="{% url 'login' %}" method="post">
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
         <input type="text" name="username" class="form-control" placeholder="Username" required>
         <input type="password" name="password" class="form-control" placeholder="Password" required>
         <input type="submit" class="btn-custom" value="Login">
@@ -90,6 +101,11 @@
         {% for message in messages %}
         <h1>{{ message }}</h1>
         {% endfor %}
+    </div>
+
+    <div class="helper-links">
+        <div>Don’t have an account? <a href="{% url 'register' %}">Sign up</a></div>
+        <div class="mt-1">Want to sell? <a href="{% url 'seller_register' %}">Seller sign up</a></div>
     </div>
 </div>
 

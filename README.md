@@ -5,6 +5,7 @@ A Django-based e-commerce platform converted from a general store to a premium o
 ## Features
 
 - User authentication (login/register)
+- Seller/Client module (seller registration + Seller Panel for product CRUD)
 - Product catalog with categories (Men's Watches, Women's Watches, Smartwatches)
 - Shopping cart functionality
 - Product search
@@ -47,6 +48,11 @@ Visit http://127.0.0.1:8000/ to browse the watch store.
 ## Admin Access
 
 Go to http://127.0.0.1:8000/admin/ to manage products, categories, and users.
+
+## Seller / Client Access
+
+- Seller registration: http://127.0.0.1:8000/login/seller/register
+- Seller Panel (after login): http://127.0.0.1:8000/seller/
 
 ## Next Steps
 

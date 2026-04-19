@@ -70,11 +70,18 @@
         {% if pr.case_size %}<p><strong>Case Size:</strong> {{ pr.case_size }}</p>{% endif %}
         <p class="product-description">{{ pr.desc}}</p>
          <p class="card-text">Available Stock: {{pr.stock}}</p>
-        {% if pr.stock <= 0 %}
-          <h4 style="color:red">No stock Available</h4>
-        {% else %}
-          <a href="{% url 'addcart' pr.id %}" class="btn btn-success">Add to Cart</a>
-        {% endif %}
+                {% if pr.stock <= 0 or not pr.available %}
+                    <h4 style="color:red">Not available</h4>
+                {% else %}
+                    {% if user.is_authenticated %}
+                        <form action="{% url 'addcart' pr.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success">Add to Cart</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'addcart' pr.id %}" class="btn btn-primary">Login to Add to Cart</a>
+                    {% endif %}
+                {% endif %}
 
     </div>
 

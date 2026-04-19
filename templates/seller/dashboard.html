@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Seller Panel</h2>
+        <a href="{% url 'seller_product_create' %}" class="btn btn-success">Add Product</a>
+    </div>
+
+    {% if products %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Available</th>
+                        <th style="width: 180px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in products %}
+                        <tr>
+                            <td>
+                                <img src="{{ p.image.url }}" alt="{{ p.name }}" style="width:60px;height:60px;object-fit:cover;border-radius:6px;" />
+                            </td>
+                            <td>{{ p.name }}</td>
+                            <td>Rs {{ p.price }}</td>
+                            <td>{{ p.stock }}</td>
+                            <td>{% if p.available %}Yes{% else %}No{% endif %}</td>
+                            <td>
+                                <a href="{% url 'seller_product_update' p.id %}" class="btn btn-sm btn-primary">Edit</a>
+                                <a href="{% url 'seller_product_delete' p.id %}" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">You have not added any products yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

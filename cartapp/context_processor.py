@@ -1,16 +1,26 @@
-from .models import *
-from . views import *
+from django.db.models import Sum
+
+from .models import cartbasic, cartdetails
+
 
 def count(request):
-    item_count=0
-    if 'admin' in request.path:
-        return ()
-    else:
-        try:
-            ct=cartbasic.objects.filter(cart_id=c_id(request))
-            cti=cartdetails.objects.all().filter(cart=ct[:1])
-            for c in cti:
-                item_count+=c.quantity
-        except cartbasic.DoesNotExist:
-            item_count=0
-        return dict(itc=item_count)
+    # Context processors must always return a dict.
+    if request.path.startswith('/admin'):
+        return {}
+
+    cart_id = request.session.session_key
+    if not cart_id:
+        return {'itc': 0}
+
+    try:
+        ct = cartbasic.objects.get(cart_id=cart_id)
+    except cartbasic.DoesNotExist:
+        return {'itc': 0}
+
+    item_count = (
+        cartdetails.objects.filter(cart=ct, active=True)
+        .aggregate(total=Sum('quantity'))
+        .get('total')
+        or 0
+    )
+    return {'itc': item_count}
