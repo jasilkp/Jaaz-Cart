@@ -8,7 +8,7 @@
         {% endfor %}
     {% endif %}
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h2 class="mb-0">Seller Panel</h2>
         <a href="{% url 'seller_product_create' %}" class="btn btn-success">Add Product</a>
     </div>
@@ -37,8 +37,10 @@
                             <td>{{ p.stock }}</td>
                             <td>{% if p.available %}Yes{% else %}No{% endif %}</td>
                             <td>
-                                <a href="{% url 'seller_product_update' p.id %}" class="btn btn-sm btn-primary">Edit</a>
-                                <a href="{% url 'seller_product_delete' p.id %}" class="btn btn-sm btn-danger">Delete</a>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <a href="{% url 'seller_product_update' p.id %}" class="btn btn-sm btn-primary">Edit</a>
+                                    <a href="{% url 'seller_product_delete' p.id %}" class="btn btn-sm btn-danger">Delete</a>
+                                </div>
                             </td>
                         </tr>
                     {% endfor %}

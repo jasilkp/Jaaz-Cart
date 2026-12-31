@@ -15,12 +15,33 @@
             text-align: center;
         }
         .product-container {
-            width: 50%;
-            margin: 50px auto;
+            width: 92%;
+            max-width: 720px;
+            margin: 30px auto;
             background-color: white;
             padding: 20px;
             border-radius: 10px;
             box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+        .product-container img {
+            max-width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+        }
+        @media (max-width: 576px) {
+            .product-container {
+                width: 94%;
+                margin: 20px auto;
+                padding: 16px;
+            }
+            .product-name {
+                font-size: 20px;
+            }
+            .product-price {
+                font-size: 18px;
+            }
         }
         .product-image {
             width: 100%;
@@ -61,7 +82,7 @@
 <body>
 
     <div class="product-container">
-        <img src="{{pr.image.url}}" style="width:177px;height:187px;" >
+        <img src="{{pr.image.url}}" alt="{{ pr.name }}" style="width:100%;max-width:260px;height:auto;" >
         <h2 class="product-name">{{ pr.name }}</h2>
         <p class="product-price">Price: Rs {{ pr.price }}</p>
         {% if pr.brand %}<p><strong>Brand:</strong> {{ pr.brand }}</p>{% endif %}

@@ -77,3 +77,26 @@ footer {
     border: 1px solid #ddd; /* Optional for border */
     padding: 5px; /* Optional for padding */
 }
+
+@media (max-width: 576px) {
+    .container {
+        padding: 14px;
+    }
+    .cart-table th, .cart-table td {
+        padding: 8px 6px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    .cart-table img {
+        width: 60px;
+        height: 60px;
+        padding: 3px;
+    }
+    .cart-summary {
+        text-align: center;
+    }
+    .cart-summary .checkout-btn,
+    .cart-summary .btn {
+        width: 100%;
+    }
+}

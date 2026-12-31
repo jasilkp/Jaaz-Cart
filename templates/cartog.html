@@ -73,8 +73,10 @@
         <div class="cart-summary">
             <h3>Total: <span>Rs {{ t }}</span></h3>
             <p class="mb-3">Items: {{ cn }}</p>
-            <a href="{% url 'checkout' %}" class="checkout-btn">Proceed to Checkout</a>
-            <a href="/" class="btn btn-secondary ms-2">Continue Shopping</a>
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-end gap-2">
+                <a href="{% url 'checkout' %}" class="checkout-btn">Proceed to Checkout</a>
+                <a href="/" class="btn btn-secondary">Continue Shopping</a>
+            </div>
         </div>
     {% else %}
         <div class="alert alert-info text-center">Your cart is empty.</div>

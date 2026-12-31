@@ -2,13 +2,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
         /* General Styling */
         body {
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 16px;
             background-color: #2B2D42; /* Deep Charcoal */
             font-family: 'Poppins', sans-serif;
             color: #F8F9FA; /* Soft White */
@@ -21,7 +27,8 @@
             padding: 30px;
             border-radius: 12px;
             box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.2);
-            width: 350px;
+            width: 100%;
+            max-width: 350px;
             text-align: center;
         }
 

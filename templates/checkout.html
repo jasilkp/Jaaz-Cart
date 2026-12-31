@@ -48,11 +48,13 @@
         <h3>Total: <span>Rs {{ t }}</span></h3>
         <p class="mb-3">Items: {{ cn }}</p>
 
-        <form method="post" class="d-inline">
-            {% csrf_token %}
-            <button type="submit" class="checkout-btn">Place Order</button>
-        </form>
-        <a href="{% url 'cartdetails' %}" class="btn btn-secondary ms-2">Back to Cart</a>
+        <div class="d-flex flex-column flex-sm-row justify-content-sm-end gap-2">
+            <form method="post" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="checkout-btn">Place Order</button>
+            </form>
+            <a href="{% url 'cartdetails' %}" class="btn btn-secondary">Back to Cart</a>
+        </div>
     </div>
 </div>
 {% endblock %}

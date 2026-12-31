@@ -28,10 +28,10 @@
                     <input class="form-control me-2" type="search" placeholder="Search products..." name="q" aria-label="Search">
                     <button class="btn btn-outline-light" type="submit">Search</button>
                 </form>
-                <ul class="navbar-nav">
+                <ul class="navbar-nav align-items-lg-center gap-lg-1">
                     {% if user.is_authenticated %}
                     <li>
-                      <h2 style="color: white; font-size: 24px; font-weight: bold; margin: 10px 0;">
+                      <h2 class="text-white mb-0 my-1 my-lg-0 me-lg-2" style="font-size: 1.1rem; font-weight: bold;">
                           Welcome, {{ user.username }}!
                       </h2>
                     </li>
