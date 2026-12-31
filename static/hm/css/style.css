@@ -23,21 +23,72 @@ body {
     width: min(90%, 640px);
 }
 @media (max-width: 768px) {
-    .hero img {
-        min-height: 220px;
+    header.hero {
+        min-height: 55vh;
+        overflow: hidden;
+    }
+    header.hero img {
+        height: 55vh;
+        min-height: 360px;
+        max-height: 520px;
         object-fit: cover;
     }
     .hero-text {
-        padding: 14px 16px;
-        width: 92%;
+        padding: 22px 18px;
+        width: 90%;
     }
     .hero-text h1 {
-        font-size: 1.5rem;
-        margin-bottom: 6px;
+        font-size: 1.75rem;
+        margin-bottom: 10px;
     }
     .hero-text p.lead {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 16px;
+    }
+    .category-section {
+        padding: 28px 16px !important;
+    }
+    .category-section h2 {
+        margin-bottom: 14px !important;
+        font-size: 22px !important;
+    }
+    #products {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+    }
+    #products .row > [class*="col-"] {
+        margin-bottom: 1.5rem;
+    }
+    #products .card > a > div {
+        height: 280px !important;
+    }
+    #products .card img.card-img-top {
+        max-height: 280px !important;
+    }
+    #products .card-body {
+        padding: 1.25rem !important;
+    }
+    #products .card-title {
+        font-size: 1.05rem !important;
+        margin-bottom: 0.5rem;
+    }
+    #products .card-text {
+        font-size: 0.95rem !important;
+        margin-bottom: 1rem;
+    }
+    #products .card .btn {
+        padding: 0.55rem 1rem;
         font-size: 0.95rem;
-        margin-bottom: 10px;
+    }
+}
+@media (max-width: 576px) {
+    header.hero {
+        min-height: 60vh;
+    }
+    header.hero img {
+        height: 60vh;
+        min-height: 400px;
     }
 }
 @media (max-width: 991.98px) {
